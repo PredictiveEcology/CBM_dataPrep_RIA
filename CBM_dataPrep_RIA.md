@@ -24,7 +24,7 @@ This documentation is a work in progress. Potential discrepancies and omissions 
 
 ## Inputs
 
-<table class="table" style="color: black; margin-left: auto; margin-right: auto;">
+<table class="table" style="margin-left: auto; margin-right: auto;">
 <caption>List of module input objects and their description.</caption>
  <thead>
   <tr>
@@ -104,7 +104,7 @@ This documentation is a work in progress. Potential discrepancies and omissions 
 
 ### Parameters
 
-<table class="table" style="color: black; margin-left: auto; margin-right: auto;">
+<table class="table" style="margin-left: auto; margin-right: auto;">
 <caption>List of module parameters and their description.</caption>
  <thead>
   <tr>
@@ -128,7 +128,7 @@ This documentation is a work in progress. Potential discrepancies and omissions 
 
 ## Outputs
 
-<table class="table" style="color: black; margin-left: auto; margin-right: auto;">
+<table class="table" style="margin-left: auto; margin-right: auto;">
 <caption>List of module output objects and their description.</caption>
  <thead>
   <tr>
