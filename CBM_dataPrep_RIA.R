@@ -37,7 +37,7 @@ defineModule(sim, list(
       objectName = "ageDataYear", objectClass = "numeric",
       desc = "Year that the ages in `ageLocator` represent."),
     expectsInput(
-      objectName = "gcIndexLocator", objectClass = "sf|SpatRaster",
+      objectName = "curveLocator", objectClass = "sf|SpatRaster",
       desc = "Spatial data source of growth curve index locations.", #TODO: Define default data source
       sourceURL = "https://drive.google.com/file/d/1LXSX8M46EnsTCM3wGhkiMgqWcqTubC12"),
     expectsInput(
@@ -67,8 +67,8 @@ defineModule(sim, list(
       objectName = "ageDataYear", objectClass = "integer",
       desc = "Data year of default `ageLocator` if not provided elsewhere by user."),
     createsOutput(
-      objectName = "gcIndexLocator", objectClass = "SpatRaster",
-      desc = "Default `gcIndexLocator` if not provided elsewhere by user."),
+      objectName = "cohortLocators", objectClass = "SpatRaster",
+      desc = "List of cohort locators with `curveLocator`."),
     createsOutput(
       objectName = "userGcMeta", objectClass = "data.table",
       desc = "Default `userGcMeta` if not provided elsewhere by user."),
@@ -97,6 +97,10 @@ Init <- function(sim){
   # Set admin boundary name
   sim$adminLocator <- "British Columbia"
   
+  # Set cohort data
+  if (is.null(sim$cohortLocators)) sim$cohortLocators <- list()
+  if (!is.null(sim$curveLocator)) sim$cohortLocators[["curveID"]] <- sim$curveLocator
+
   # Return simList
   return(invisible(sim))
 }
@@ -172,21 +176,22 @@ Init <- function(sim){
   }
   
   # Growth curve locations
-  if (!any(sapply(c("gcIndexLocator", "gcIndexLocatorURL"), suppliedElsewhere, sim))){
-    
-    message("User has not supplied growth curve locations ('gcIndexLocator' or 'gcIndexLocatorURL'). ",
+
+  if (!any(sapply(c("curveLocator", "curveLocatorURL"), suppliedElsewhere, sim))){
+
+    message("User has not supplied growth curve locations ('curveLocator' or 'curveLocatorURL'). ",
             "Default for RIA will be used.")
     
     vri3ColsPath <- prepInputs(
       destinationPath = inputPath(sim),
-      url         = extractURL("gcIndexLocator"),
+      url         = extractURL("curveLocator"),
       filename1   = "VRI_3Cols.zip",
       targetFile  = "VRI_3Cols.shp",
       alsoExtract = "similar",
       fun         = NA
     ) |> Cache()
     
-    sim$gcIndexLocator <- st_read_extent(
+    sim$curveLocator <- st_read_extent(
       vri3ColsPath,
       layer  = "VRI_3Cols",
       query  = "SELECT CAST(curve2 AS integer) AS \"curveID\" FROM VRI_3Cols WHERE curve2 IS NOT NULL",
@@ -195,7 +200,7 @@ Init <- function(sim){
       agr    = "constant"
     ) 
     
-    sim$gcIndexLocator$curveID[sim$gcIndexLocator$curveID %in% c(4102001L, 4103001L)] <- 4101001L
+    sim$curveLocator$curveID[sim$curveLocator$curveID %in% c(4102001L, 4103001L)] <- 4101001L
   }
   
   # Growth curve metadata
