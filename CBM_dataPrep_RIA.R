@@ -20,7 +20,8 @@ defineModule(sim, list(
     "googledrive", "httr2", "rvest"
   ),
   parameters = rbind(
-    defineParameter(".useCache", "logical", TRUE, NA, NA, "Cache module events")
+    defineParameter(".useCache", "logical", TRUE, NA, NA, "Cache module events"),
+    defineParameter(".studyAreaExpectsBuffer", "numeric", 0, 0, NA, "Study area buffer distance required to prevent edge effects")
   ),
   inputObjects = bindrows(
     expectsInput(
