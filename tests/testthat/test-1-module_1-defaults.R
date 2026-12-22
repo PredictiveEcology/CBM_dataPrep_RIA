@@ -44,9 +44,10 @@ test_that("Module runs with defaults: RIA-small", {
   expect_true(!is.null(simTest$ageDataYear))
   expect_true(inherits(simTest$ageDataYear, "numeric"))
 
-  # gcIndexLocator
-  expect_true(!is.null(simTest$gcIndexLocator))
-  expect_true(inherits(simTest$gcIndexLocator, "sf"))
+  # cohortLocators
+  expect_true(!is.null(simTest$cohortLocators))
+  expect_true(inherits(simTest$cohortLocators, "list"))
+  expect_true(inherits(simTest$cohortLocators[["curveID"]], "sf"))
 
   # userGcMeta
   expect_true(!is.null(simTest$userGcMeta))
